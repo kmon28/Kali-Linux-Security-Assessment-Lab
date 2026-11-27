@@ -37,6 +37,72 @@ The broad ProcessGuid search also returned a Sysmon child process through its Pa
 | Negative | No matching event for C:\IR019-Control.txt unless independently covered | None in tested queries | Pass, bounded |
 | Archive | Four expected entries; three payload hashes match | Verified | Pass |
 
+## Illustrated investigation findings
+
+### 1. Sysmon Event Coverage Baseline
+
+Establish the existing event coverage before changing policy.
+
+![Sysmon Event Coverage Baseline](../screenshots/IR019-1-Sysmon-Event-Coverage-Baseline.png)
+
+*Figure 1 — Sysmon Event Coverage Baseline.*
+
+### 2. File Creation Detection Gap
+
+The missing matching file event motivates investigation of collection filters, not a conclusion that no file was created.
+
+![File Creation Detection Gap](../screenshots/IR019-2-File-Creation-Detection-Gap.png)
+
+*Figure 2 — File Creation Detection Gap.*
+
+### 3. Sysmon Configuration Integrity Verification
+
+Preserve and verify the original configuration before making changes.
+
+![Sysmon Configuration Integrity Verification](../screenshots/IR019-3-Sysmon-Configuration-Integrity-Verification.png)
+
+*Figure 3 — Sysmon Configuration Integrity Verification.*
+
+### 4. Enhanced Sysmon Policy Deployment
+
+Apply the scoped enhancement and confirm the configuration change.
+
+![Enhanced Sysmon Policy Deployment](../screenshots/IR019-4-Enhanced-Sysmon-Policy-Deployment.png)
+
+*Figure 4 — Enhanced Sysmon Policy Deployment.*
+
+### 5. Post Deployment Detection Success
+
+The positive test produced Event 11 for the controlled file.
+
+![Post Deployment Detection Success](../screenshots/IR019-5-Post-Deployment-Detection-Success.png)
+
+*Figure 5 — Post Deployment Detection Success.*
+
+### 6. ProcessGuid Event Correlation
+
+Correlate file and process records using ProcessGuid; distinguish ParentProcessGuid.
+
+![ProcessGuid Event Correlation](../screenshots/IR019-6-ProcessGuid-Event-Correlation.png)
+
+*Figure 6 — ProcessGuid Event Correlation.*
+
+### 7. Evidence Integrity Verified
+
+Verify the evidence against the recorded SHA-256 manifest.
+
+![Evidence Integrity Verified](../screenshots/IR019-7-Evidence-Integrity-Verified.png)
+
+*Figure 7 — Evidence Integrity Verified.*
+
+### 8. Package Evidence Integrity Verified
+
+Verify extracted payloads against the manifest; the original archive remains local.
+
+![Package Evidence Integrity Verified](../screenshots/IR019-8-Package-Evidence-Integrity-Verified.png)
+
+*Figure 8 — Package Evidence Integrity Verified.*
+
 ## Evidence index
 | ID | Screenshot |
 |---|---|
