@@ -12,6 +12,8 @@
 | [IR-013 Linux persistence](reports/IR-013-Linux-Systemd-Persistence-Investigation.md) | Compared service baselines and investigated systemd startup behavior | [Illustrated report](reports/IR-013-Linux-Systemd-Persistence-Investigation.md) |
 | [IR-015 user-service persistence](reports/IR-015-Linux-User-Systemd-Persistence-Investigation.md) | Analyzed user-level systemd persistence, JSON alerts and cleanup | [Report](reports/IR-015-Linux-User-Systemd-Persistence-Investigation.md) · [New reference code](scripts/IR-015/) |
 
+| [IR-019 Sysmon detection engineering](reports/IR-019-Sysmon-Detection-Engineering.md) | Remediated a telemetry gap with controlled policy change and positive/negative testing | [Detection proof](screenshots/IR019-5-Post-Deployment-Detection-Success.png) |
+
 **For technical reviewers:** Open the linked report to examine the observations, limitations, and supporting evidence. These projects document controlled lab activity, not actual production incidents.
 
 
@@ -329,3 +331,9 @@ All activity shown was performed against controlled lab hosts. Screenshots are t
 Investigated two independent authorized exercises on CLIENT01: Defender EICAR detection and reported successful quarantine, and retrospective encoded PowerShell analysis. Correlated Sysmon process and file events by ProcessGuid, assessed missing telemetry, reconstructed two timelines and verified exported evidence hashes across sessions. No live malware or actual compromise established.
 
 **[Read the illustrated IR-017 incident report](reports/IR-017-Windows-Malware-Detection-and-PowerShell-Threat-Hunting.md)** · [Remediation confirmation](screenshots/IR017-21-Defender-Remediation-Confirmation.png) · [Decoded command](screenshots/IR017-13-Decoded-PowerShell-Command.png) · [Final integrity verification](screenshots/IR017-23-Final-Evidence-Integrity-Verification.png)
+
+## IR-019 — Windows Sysmon Detection Engineering
+
+Identified a file-creation telemetry gap on CLIENT01, preserved the original policy, deployed a scoped enhancement, correlated Events 1, 11 and 16, and verified positive/negative controls and packaged evidence hashes. Controlled lab exercise; no actual compromise established.
+
+**[Illustrated investigation report](reports/IR-019-Sysmon-Detection-Engineering.md)** · [PowerShell reference](commands/IR-019-Sysmon-validation.md) · [Detection proof](screenshots/IR019-5-Post-Deployment-Detection-Success.png) · [Archive integrity](screenshots/IR019-8-Package-Evidence-Integrity-Verified.png)
