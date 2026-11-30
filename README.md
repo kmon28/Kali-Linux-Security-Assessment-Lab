@@ -337,3 +337,10 @@ Investigated two independent authorized exercises on CLIENT01: Defender EICAR de
 Identified a file-creation telemetry gap on CLIENT01, preserved the original policy, deployed a scoped enhancement, correlated Events 1, 11 and 16, and verified positive/negative controls and packaged evidence hashes. Controlled lab exercise; no actual compromise established.
 
 **[Illustrated investigation report](reports/IR-019-Sysmon-Detection-Engineering.md)** · [PowerShell reference](commands/IR-019-Sysmon-validation.md) · [Detection proof](screenshots/IR019-5-Post-Deployment-Detection-Success.png) · [Archive integrity](screenshots/IR019-8-Package-Evidence-Integrity-Verified.png)
+
+
+## IR-020 — Windows Multi-Stage Incident Response
+
+Completed November 29, 2026. Investigated execution, account discovery, disabled scheduled-task persistence and configuration drift on CLIENT01. Compared 226 baseline tasks, preserved raw Task Scheduler EVTX, verified simulation removal and seven SHA-256 evidence matches. Authorized simulation; no actual compromise established.
+
+**[Illustrated investigation report](reports/IR-020-Windows-Multi-Stage-Incident-Response.md)** — 12 embedded evidence figures, UTC timeline, ATT&CK mapping and limitations.
